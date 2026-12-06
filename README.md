@@ -1,9 +1,12 @@
 # Dentora Clinic website
 
-A static site: `index.html`, an `images/` folder and nothing to build.
+A static multi-page site. Nothing to build.
+
+Pages: `index.html` (Home), `treatments.html`, `dentists.html`, `about.html`, `book.html`, `contact.html`.
+Shared files: `style.css`, `script.js`, `favicon.svg`, `images/`.
 
 ## Deploy with GitHub and Vercel
-1. Create a new GitHub repository and push this folder to it:
+1. Create a GitHub repository and push this folder:
    ```
    git init
    git add .
@@ -12,14 +15,14 @@ A static site: `index.html`, an `images/` folder and nothing to build.
    git remote add origin https://github.com/YOUR-USER/dentora-site.git
    git push -u origin main
    ```
-2. In Vercel choose **Add New > Project**, import the repository.
-3. Framework Preset: **Other**. Leave Build Command and Output Directory empty. Click **Deploy**.
+2. In Vercel choose **Add New > Project** and import the repository.
+3. Framework Preset: **Other**. Leave Build Command and Output Directory empty. Deploy.
 
-Every push to `main` redeploys automatically.
+Every push to `main` redeploys. With `cleanUrls` on, pages also load as `/treatments`, `/book` and so on.
 
 ## Replace before going live
-- Phone `+91 00000 00000` (search `910000000000` and `+91 00000 00000` in `index.html`): used by the call and WhatsApp buttons.
-- Email `hello@dentora.example` in the Contact section.
+- Phone `+91 00000 00000` and WhatsApp `910000000000` (search both across the `.html` files and `script.js`).
+- Email `hello@dentora.example` in `contact.html`.
 - Dentist names, qualifications, bios, address, hours and social links are sample content.
-- Several photos in `images/` come from other clinics; swap in the clinic's own files with the same names.
-- The booking form sends a WhatsApp message. It cannot see which slots are taken, so the clinic confirms each request.
+- Several photos in `images/` come from other clinics; replace them with the clinic's own files using the same names.
+- Booking sends a WhatsApp message and cannot see taken slots, so the clinic confirms every request.
