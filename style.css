@@ -95,7 +95,7 @@ footer .wrap{grid-template-columns:1fr 1fr}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
 
 html{-webkit-text-size-adjust:100%}body{max-width:100%;overflow-x:clip}img{max-width:100%;display:block}.wrap>*,.wrap *{min-width:0}
-body.lock{overflow:hidden}body.lock .wa{display:none}
+body.lock .wa{display:none}
 .links a[aria-current=page]:not(.btn){background-size:100% 1.5px}
 .ph{padding:72px 0 16px}.ph h1{font-size:clamp(38px,5.5vw,68px)}.ph p{font-size:19px;max-width:32em;margin-top:22px}
 .ph+section{padding-top:64px}
@@ -126,4 +126,15 @@ h1{font-size:clamp(36px,10.5vw,52px)}h2{font-size:clamp(28px,8vw,40px)}
 .links li{opacity:0;transform:translateY(16px);transition:opacity .25s ease,transform .25s ease}
 .links.open li{opacity:1;transform:none;transition:opacity .3s ease,transform .35s cubic-bezier(.2,.7,.2,1)}
 .links.open li:nth-child(1){transition-delay:.03s}.links.open li:nth-child(2){transition-delay:.06s}.links.open li:nth-child(3){transition-delay:.09s}.links.open li:nth-child(4){transition-delay:.12s}.links.open li:nth-child(5){transition-delay:.15s}.links.open li:nth-child(6){transition-delay:.18s}
+}
+
+/* smoother menu: cheap compositing, no body lock, no tap delay */
+header::before{background:rgba(248,247,242,.97);-webkit-backdrop-filter:none;backdrop-filter:none}
+.menu,.links a,.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:900px){
+.links{height:auto;transform:none;will-change:opacity;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
+.links.open{transition:opacity .22s ease,visibility 0s}
+.links li{opacity:0;transform:translate3d(0,10px,0);will-change:transform,opacity;transition:opacity .15s ease,transform .15s ease}
+.links.open li{opacity:1;transform:none;transition:opacity .3s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
+.links.open li:nth-child(1){transition-delay:0s}.links.open li:nth-child(2){transition-delay:.025s}.links.open li:nth-child(3){transition-delay:.05s}.links.open li:nth-child(4){transition-delay:.075s}.links.open li:nth-child(5){transition-delay:.1s}.links.open li:nth-child(6){transition-delay:.125s}
 }
