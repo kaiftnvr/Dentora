@@ -1,9 +1,14 @@
 (()=>{
 const hd=document.getElementById('hd'),mb=document.getElementById('mb'),lk=document.getElementById('lk');
-const set=o=>{lk.classList.toggle('open',o);document.body.classList.toggle('lock',o);mb.setAttribute('aria-expanded',String(o));mb.textContent=o?'Close':'Menu'};
+const set=o=>{lk.classList.toggle('open',o);document.body.classList.toggle('lock',o);mb.setAttribute('aria-expanded',String(o));mb.setAttribute('aria-label',o?'Close menu':'Open menu')};
 const sc=()=>hd.classList.toggle('on',window.scrollY>20);addEventListener('scroll',sc,{passive:true});sc();
 mb.addEventListener('click',()=>set(!lk.classList.contains('open')));
-lk.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
+if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button||a.target==='_blank'||a.hasAttribute('download'))return;
+const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/^https?:$|^file:$/.test(u.protocol))return;
+if(u.pathname===location.pathname&&u.search===location.search){set(false);return}
+e.preventDefault();set(false);document.body.classList.add('leaving');setTimeout(()=>{location.href=u.href},260)});
+addEventListener('pageshow',()=>document.body.classList.remove('leaving'));
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 addEventListener('resize',()=>{if(innerWidth>900)set(false)});
 const f=document.getElementById('bf');if(!f)return;
