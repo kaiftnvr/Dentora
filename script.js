@@ -1,4 +1,13 @@
 (()=>{
+const it=document.getElementById('intro'),root=document.documentElement;
+if(it&&root.classList.contains('show-intro')){let d=0;
+const REF=[101.1,85,106.7,93.4,107.9,91.9,104.5],svg=it.querySelector('.intro-t'),gs=[...svg.querySelectorAll('g[mask]')];
+const fit=()=>{try{const ws=gs.map(g=>g.querySelector('text').getBBox().width);if(ws.some(w=>!w))return;const gap=10;let x=0;
+gs.forEach((g,i)=>{const w=ws[i],c=x+w/2;g.setAttribute('transform',`translate(${c} 0)`);document.getElementById('im'+i).querySelector('path').setAttribute('transform',`scale(${w/REF[i]} 1)`);x+=w+gap});
+svg.setAttribute('viewBox',`-14 -12 ${x-gap+28} 126`)}catch(e){}};
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+const done=()=>{if(d)return;d=1;try{sessionStorage.setItem('di','1')}catch(e){}root.classList.add('intro-done');it.classList.add('out');setTimeout(()=>root.classList.remove('show-intro'),500)};
+it.querySelector('.intro-t .last').addEventListener('animationend',()=>{it.querySelectorAll('g[mask]').forEach(g=>g.removeAttribute('mask'));setTimeout(done,300)},{once:true});setTimeout(done,4500)}
 const hd=document.getElementById('hd'),mb=document.getElementById('mb'),lk=document.getElementById('lk');
 const set=o=>{lk.classList.toggle('open',o);document.body.classList.toggle('lock',o);mb.setAttribute('aria-expanded',String(o));mb.setAttribute('aria-label',o?'Close menu':'Open menu')};
 const sc=()=>hd.classList.toggle('on',window.scrollY>20);addEventListener('scroll',sc,{passive:true});sc();
@@ -9,6 +18,7 @@ const near=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a)pre(a.
 (window.requestIdleCallback||setTimeout)(()=>document.querySelectorAll('#lk a[href]').forEach(a=>pre(a.href)));
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 addEventListener('resize',()=>{if(innerWidth>900)set(false)});
+document.querySelectorAll('.ba').forEach(b=>{const r=b.querySelector('input'),u=()=>b.style.setProperty('--p',r.value+'%');r.addEventListener('input',u);u()});
 const f=document.getElementById('bf');if(!f)return;
 const bd=document.getElementById('bd'),sl=document.getElementById('sl'),bm=document.getElementById('bm'),ok=document.getElementById('ok');
 const pad=n=>String(n).padStart(2,'0');const now=new Date();
